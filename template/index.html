@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Agricultural Crop Monitoring System</title>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"
+    />
+
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body>
+    <!-- =====================================================
+         ENTRY / WELCOME EXPERIENCE
+         ===================================================== -->
+
+    <div id="entry-screen" class="entry-screen">
+      <!-- ================= WELCOME ================= -->
+
+      <section id="welcome-panel" class="entry-panel welcome-panel">
+        <div class="welcome-overlay"></div>
+
+        <div class="welcome-content">
+          <h1>
+            Welcome<br />
+            to<br />
+            The Agricultural Crop Monitoring System
+          </h1>
+
+          <button id="start-monitoring" type="button">
+            Start Crop Monitoring →
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= ACCOUNT CHOICE ================= -->
+
+      <section
+        id="account-choice-panel"
+        class="entry-panel account-panel hidden"
+      >
+        <div class="account-card">
+          <h2>CROP MONITORING</h2>
+
+          <p>Do you already have an account?</p>
+
+          <div class="account-options">
+            <button
+              id="existing-account-button"
+              class="account-option"
+              type="button"
+            >
+              YES
+            </button>
+
+            <button
+              id="new-account-button"
+              class="account-option"
+              type="button"
+            >
+              I'M NEW HERE
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EXISTING ACCOUNT ================= -->
+
+      <section
+        id="existing-account-panel"
+        class="entry-panel account-panel hidden"
+      >
+        <div class="account-card login-card">
+          <button
+            id="back-to-account-choice-existing"
+            class="back-button"
+            type="button"
+          >
+            ← Back
+          </button>
+
+          <h2>CROP MONITORING</h2>
+
+          <h3>Continue monitoring</h3>
+
+          <form id="existing-account-form" class="login-form">
+            <div class="login-field">
+              <label for="existing-full-name"> Full name </label>
+
+              <input
+                id="existing-full-name"
+                type="text"
+                placeholder="Your full name"
+                required
+              />
+            </div>
+
+            <div class="login-field">
+              <label for="existing-email"> Email address </label>
+
+              <input
+                id="existing-email"
+                type="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <button
+              id="existing-account-submit"
+              class="login-button"
+              type="submit"
+            >
+              Continue →
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= NEW REGISTRATION ================= -->
+
+      <section id="new-account-panel" class="entry-panel account-panel hidden">
+        <div class="account-card new-account-card">
+          <button
+            id="back-to-account-choice-new"
+            class="back-button"
+            type="button"
+          >
+            ← Back
+          </button>
+
+          <div class="new-account-brand">AG</div>
+
+          <h2>Create your account</h2>
+
+          <p class="registration-intro">
+            Only a few details are needed to start monitoring your agricultural
+            field.
+          </p>
+
+          <form id="registration-form" class="registration-form">
+            <div class="registration-row">
+              <label for="registration-first-name"> First Name </label>
+
+              <input
+                id="registration-first-name"
+                type="text"
+                placeholder="First Name"
+                required
+              />
+            </div>
+
+            <div class="registration-row">
+              <label for="registration-last-name"> Last Name </label>
+
+              <input
+                id="registration-last-name"
+                type="text"
+                placeholder="Last Name"
+                required
+              />
+            </div>
+
+            <div class="registration-row">
+              <label for="registration-email"> Email address </label>
+
+              <input
+                id="registration-email"
+                type="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="registration-information">
+              Ahmed and Raja may store and process the information provided only
+              for this Distributed GIS course project.
+            </div>
+
+            <label class="registration-consent">
+              <input id="registration-consent" type="checkbox" required />
+
+              <span>
+                I AGREE ALL
+                <a href="/terms" target="_blank" rel="noopener noreferrer">
+                  TERMS AND CONDITIONS
+                </a>
+              </span>
+            </label>
+
+            <div
+              id="registration-message"
+              class="inline-message registration-message"
+            ></div>
+
+            <button
+              id="registration-submit"
+              class="registration-submit"
+              type="submit"
+            >
+              CREATE ACCOUNT
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================
+         MAIN AGRICULTURAL GIS APPLICATION
+         ===================================================== -->
+
+    <div class="app-shell">
+      <!-- ================= LEFT NAVIGATION ================= -->
+
+      <nav class="app-rail" aria-label="Main navigation">
+        <div class="brand-mark" title="Agricultural Crop Monitoring System">
+          AG
+        </div>
+
+        <div class="rail-group">
+          <button class="rail-btn active" title="Fields" aria-label="Fields">
+            ▦
+          </button>
+
+          <button class="rail-btn" title="Calendar" aria-label="Calendar">
+            ▣
+          </button>
+
+          <button class="rail-btn" title="Monitoring" aria-label="Monitoring">
+            ◉
+          </button>
+
+          <button class="rail-btn" title="Weather" aria-label="Weather">
+            ☁
+          </button>
+
+          <button class="rail-btn" title="Data" aria-label="Data">⇩</button>
+        </div>
+
+        <div class="rail-spacer"></div>
+
+        <button class="rail-btn" title="Help" aria-label="Help">?</button>
+
+        <button
+          id="logout-button"
+          class="rail-btn"
+          title="Log out"
+          aria-label="Log out"
+        >
+          ↪
+        </button>
+
+        <button
+          id="profile-button"
+          class="profile-bubble"
+          type="button"
+          title="Farmer account"
+          aria-label="Farmer account"
+        >
+          F
+        </button>
+
+        <div id="profile-email-popup" class="profile-email-popup hidden">
+          <strong>Account email</strong>
+          <span id="profile-email-text"></span>
+        </div>
+      </nav>
+
+      <!-- ================= FIELDS SIDEBAR ================= -->
+
+      <aside class="fields-sidebar">
+        <div class="sidebar-header">
+          <div>
+            <p class="eyebrow">FARMER DASHBOARD</p>
+
+            <h1>My Fields</h1>
+          </div>
+
+          <button id="toggle-field-form" class="icon-btn" title="Add a field">
+            ＋
+          </button>
+        </div>
+
+        <!-- Season -->
+
+        <div class="season-card">
+          <div>
+            <span class="season-label"> Season </span>
+
+            <strong> 2026 </strong>
+          </div>
+
+          <div class="season-meta">
+            <span id="field-count"> 0 fields </span>
+
+            <span id="total-area"> 0.00 ha </span>
+          </div>
+        </div>
+
+        <!-- Field form -->
+
+        <div id="field-form" class="field-form hidden">
+          <div class="form-title-row">
+            <div>
+              <strong> Add new field </strong>
+
+              <p>Draw the polygon on the map first.</p>
+            </div>
+
+            <button
+              id="close-field-form"
+              class="text-icon-btn"
+              aria-label="Close"
+            >
+              ×
+            </button>
+          </div>
+
+          <label for="field-name"> Field name </label>
+
+          <input id="field-name" value="My Field" autocomplete="off" />
+
+          <label for="crop"> Crop </label>
+
+          <select id="crop">
+            <option value="Wheat">Wheat</option>
+
+            <option value="Barley">Barley</option>
+
+            <option value="Maize">Maize</option>
+
+            <option value="Rapeseed">Rapeseed</option>
+
+            <option value="Potato">Potato</option>
+
+            <option value="">Unknown</option>
+          </select>
+
+          <button id="save-field" class="primary-btn" disabled>
+            Save Selected field
+          </button>
+
+          <div id="field-result" class="inline-message muted">
+            No field drawn yet.
+          </div>
+        </div>
+
+        <!-- Search -->
+
+        <div class="search-row">
+          <div class="search-box">
+            <span> ⌕ </span>
+
+            <input
+              id="field-search"
+              type="search"
+              placeholder="Search fields..."
+            />
+          </div>
+        </div>
+
+        <!-- Field section -->
+
+        <div class="section-heading">
+          <span> FIELDS </span>
+
+          <span id="selected-area-label"> Select a field </span>
+        </div>
+
+        <div id="fields-list" class="fields-list">
+          <div class="empty-fields">
+            <div class="empty-icon">⌖</div>
+
+            <strong> No saved fields yet </strong>
+
+            <p>
+              Use the polygon tool on the map to draw your first agricultural
+              field.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sidebar footer -->
+
+        <div class="sidebar-footer">
+          <div class="data-dot"></div>
+
+          <span> PostGIS connected </span>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+           MAP WORKSPACE
+           ===================================================== -->
+
+      <main class="map-workspace">
+        <div id="map"></div>
+
+        <!-- Top bar -->
+
+        <div class="map-topbar">
+          <button id="layer-menu-button" class="dark-pill">
+            <span class="stack-icon"> ◇ </span>
+
+            <span id="active-layer-name"> Map layers </span>
+
+            <span> ⌄ </span>
+          </button>
+
+          <div class="topbar-status">
+            <span class="pulse-dot"></span>
+
+            <span id="top-status-text">
+              Draw or select a field to start monitoring
+            </span>
+          </div>
+
+          <div class="topbar-actions"></div>
+        </div>
+
+        <!-- Layer menu -->
+
+        <div id="layer-menu" class="layer-menu hidden">
+          <div class="layer-menu-left">
+            <p class="menu-title">Map layer</p>
+
+            <button class="layer-option active" data-layer="osm">
+              OpenStreetMap
+              <span>›</span>
+            </button>
+
+            <button class="layer-option" data-layer="ndvi">
+              Vegetation
+              <span>›</span>
+            </button>
+
+            <button class="layer-option" data-layer="weather">
+              Weather
+              <span>›</span>
+            </button>
+
+            <button class="layer-option" data-layer="field">
+              Field boundary
+              <span>›</span>
+            </button>
+          </div>
+
+          <div class="layer-menu-right">
+            <p class="menu-title">Vegetation</p>
+
+            <button class="sub-option active" id="menu-ndvi">NDVI</button>
+
+            <button class="sub-option" disabled>
+              Contrasted NDVI
+              <small>future</small>
+            </button>
+
+            <button class="sub-option" disabled>
+              Average NDVI
+              <small>future</small>
+            </button>
+
+            <button class="sub-option" disabled>
+              NDVI history
+              <small>future</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- Map hint -->
+
+        <div class="map-hint-card">
+          <strong> Agricultural study area </strong>
+
+          <span> Draw a field with the polygon tool. </span>
+        </div>
+
+        <!-- Field inspector -->
+
+        <aside class="field-inspector">
+          <div class="inspector-head">
+            <div>
+              <p class="eyebrow">SELECTED FIELD</p>
+
+              <h2 id="inspector-field-name">No field selected</h2>
+            </div>
+
+            <span id="inspector-badge" class="status-badge neutral">
+              Waiting
+            </span>
+          </div>
+
+          <!-- Statistics -->
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span> Crop </span>
+
+              <strong id="inspector-crop"> — </strong>
+            </div>
+
+            <div class="stat-card">
+              <span> Area </span>
+
+              <strong id="inspector-area"> — </strong>
+            </div>
+
+            <div class="stat-card">
+              <span> Temperature </span>
+
+              <strong id="inspector-temp"> — </strong>
+            </div>
+
+            <div class="stat-card">
+              <span> Rain </span>
+
+              <strong id="inspector-rain"> — </strong>
+            </div>
+          </div>
+
+          <!-- Monitoring -->
+
+          <div class="monitoring-card">
+            <div class="monitoring-title">
+              <span> Vegetation monitoring </span>
+
+              <span class="live-label"> LIVE DATA </span>
+            </div>
+
+            <div class="health-bar">
+              <span class="health healthy"></span>
+
+              <span class="health moderate"></span>
+
+              <span class="health poor"></span>
+            </div>
+
+            <div class="health-labels">
+              <span>
+                <i class="legend-dot healthy-dot"></i>
+                Healthy
+              </span>
+
+              <span>
+                <i class="legend-dot moderate-dot"></i>
+                Moderate
+              </span>
+
+              <span>
+                <i class="legend-dot poor-dot"></i>
+                Weak
+              </span>
+            </div>
+          </div>
+
+          <!-- Results -->
+
+          <div id="weather-result" class="result-card muted">
+            DWD weather will appear here.
+          </div>
+
+          <div id="sentinel-result" class="result-card muted">
+            Sentinel-2 / NDVI information will appear here.
+          </div>
+        </aside>
+
+        <!-- Selection bar -->
+
+        <div id="selection-bar" class="selection-bar hidden">
+          <div>
+            <span class="selection-label"> Selected </span>
+
+            <strong id="selection-name"> Field </strong>
+
+            <span id="selection-area"> — ha </span>
+          </div>
+
+          <div class="selection-actions">
+            <button id="zoom-selected">⌖ Zoom</button>
+
+            <button id="refresh-selected">↻ Refresh</button>
+
+            <button id="clear-selection">× Clear</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- =====================================================
+         JAVASCRIPT LIBRARIES
+         ===================================================== -->
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
