@@ -1,0 +1,20 @@
+## Project Overview
+
+Lower Saxony AgriGIS is a web-based 
+**Distributed GIS** prototype for agricultural field monitoring in Lower Saxony, Germany. 
+The application combines field geometry, weather observations, satellite imagery and GIS analysis
+to help users understand and monitor the condition of their agricultural fields.
+
+The system connects a 
+
+**Leaflet-based web interface**, 
+**Flask backend**, 
+**PostGIS database**, 
+**DWD weather data**, 
+and **Copernicus Sentinel-2 satellite data**. 
+
+
+Users can register, select or draw a field, 
+enter cultivation information, receive crop and cultivation suggestions,
+monitor their fields during later visits, analyse vegetation using **NDVI**, 
+and generate reports showing field and crop conditions.
